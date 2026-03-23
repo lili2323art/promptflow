@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptFlow | Premium AI Prompts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Solana Web3 CDN -->
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+</head>
+<body>
+    <div class="background-glow"></div>
+
+    <header>
+        <nav>
+            <div class="logo">PromptFlow<span class="dot">.</span></div>
+            <div class="nav-links">
+                <a href="#" class="active">Explore</a>
+                <a href="#" id="navSellBtn">Sell</a>
+                <a href="#" id="navWalletBtn" class="wallet-btn">Connect Wallet</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Unlock the Power of <span class="gradient-text">Generative AI</span></h1>
+            <p class="subtitle">Discover, share, and monetize the best prompts for ChatGPT, Midjourney, and more.</p>
+            
+            <div class="search-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="searchInput" placeholder="Search for 'Cyberpunk City' or 'SEO Blog Post'...">
+            </div>
+
+            <div class="filters" id="categoryFilters">
+                <button class="filter-chip active" data-category="all">All</button>
+                <button class="filter-chip" data-category="writing">Writing</button>
+                <button class="filter-chip" data-category="art">Art & Design</button>
+                <button class="filter-chip" data-category="coding">Coding</button>
+                <button class="filter-chip" data-category="marketing">Marketing</button>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="grid-container" id="promptGrid">
+                <!-- Cards will be injected here by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Sell Modal -->
+    <div id="sellModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Sell Your Prompt</h2>
+                <button class="close-btn" id="closeSellBtn">&times;</button>
+            </div>
+            <form id="sellForm" class="modal-form">
+                <div class="form-group">
+                    <label for="promptTitle">Title</label>
+                    <input type="text" id="promptTitle" required placeholder="e.g. Cinematic Cyberpunk City">
+                </div>
+                <div class="form-group double-col">
+                    <div>
+                        <label for="promptCategory">Category</label>
+                        <select id="promptCategory" required>
+                            <option value="art">Art & Design</option>
+                            <option value="writing">Writing</option>
+                            <option value="coding">Coding</option>
+                            <option value="marketing">Marketing</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="promptModel">AI Model</label>
+                        <input type="text" id="promptModel" required placeholder="e.g. Midjourney v6">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="promptPrice">Price (SOL)</label>
+                    <input type="number" step="0.01" id="promptPrice" required placeholder="e.g. 0.1">
+                </div>
+                <div class="form-group">
+                    <label for="promptContent">Prompt Content</label>
+                    <textarea id="promptContent" rows="4" required placeholder="Type your prompt here..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">List for Sale</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span>Copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
